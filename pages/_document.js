@@ -29,7 +29,10 @@ class MyDocument extends Document {
                     <meta name="referrer" content="strict-origin-when-cross-origin" />
                     <link rel="preload" as="image" href="/themes/Yaru/status/cof_orange_hex.svg" fetchPriority="high" />
                     <link rel="preload" href="/fonts/ubuntu-400-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+                    <link rel="manifest" href="/manifest.webmanifest" />
                     <script src="/a11y/a11y-panel.js" data-accent="#c2410c" data-position="right" defer></script>
+                    <script src="/pwa.js" defer></script>
+                    <script src="/support/support-button.js" data-position="right" defer></script>
                 </Head>
                 <body>
                     <main>

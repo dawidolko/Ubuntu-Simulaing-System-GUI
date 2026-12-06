@@ -50,7 +50,7 @@ export default function Meta() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <link rel="icon" href="/images/logos/fevicon.svg" />
-      <link rel="apple-touch-icon" href="/images/logos/logo.png" />
+      <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     </Head>
   );
 }

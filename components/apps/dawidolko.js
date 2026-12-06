@@ -1,5 +1,6 @@
 import React, { Component } from "react";
 import ReactGA from "react-ga4";
+import SupportLinks from "../support/SupportLinks";
 
 export class AboutDawidolko extends Component {
   constructor() {
@@ -233,6 +234,9 @@ function About() {
         </a>{" "}
         by Vivek Patel, MIT licence. Not affiliated with Canonical or Ubuntu.
         Interface imitation for portfolio purposes.
+      </div>
+      <div className="about-support">
+        <SupportLinks />
       </div>
     </>
   );

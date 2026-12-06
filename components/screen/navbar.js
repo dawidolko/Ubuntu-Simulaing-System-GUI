@@ -2,6 +2,7 @@ import React, { Component } from "react";
 import Clock from "../util components/clock";
 import Status from "../util components/status";
 import StatusCard from "../util components/status_card";
+import NavSupport from "../support/NavSupport";
 
 export default class Navbar extends Component {
   constructor() {
@@ -28,6 +29,10 @@ export default class Navbar extends Component {
           }>
           <Clock />
         </div>
+        <div className="flex items-center">
+        <div className="navbar-support">
+          <NavSupport />
+        </div>
         <div
           id="status-bar"
           tabIndex="0"
@@ -46,6 +51,7 @@ export default class Navbar extends Component {
               this.setState({ status_card: false });
             }}
           />
+        </div>
         </div>
       </div>
     );
