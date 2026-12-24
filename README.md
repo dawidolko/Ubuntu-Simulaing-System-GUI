@@ -80,8 +80,7 @@ npm install
 
 ```bash
 npm run dev      # development server at http://localhost:3000
-npm run build    # production build
-npm run export   # static export for GitHub Pages
+npm run build    # production build and static export for GitHub Pages
 ```
 
 ---
