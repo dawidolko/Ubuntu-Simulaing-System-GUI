@@ -1,3 +1,5 @@
+/* A window of the desktop: moving, resizing, minimising and closing. The sidebar hides when a window lies over
+   it, and a closed window is unmounted 300 ms later, after its animation. */
 import React, { Component } from 'react';
 import Draggable from 'react-draggable';
 import Settings from '../apps/settings';
@@ -27,10 +29,8 @@ export class Window extends Component {
         this.id = this.props.id;
         this.setDefaultWindowDimenstion();
 
-        // google analytics
         ReactGA.send({ hitType: "pageview", page: `/${this.id}`, title: "Custom Title" });
 
-        // on window resize, resize boundary
         window.addEventListener('resize', this.resizeBoundries);
     }
 
@@ -52,12 +52,12 @@ export class Window extends Component {
     resizeBoundries = () => {
         this.setState({
             parentSize: {
-                height: window.innerHeight //parent height
-                    - (window.innerHeight * (this.state.height / 100.0))  // this window's height
-                    - 28 // some padding
+                height: window.innerHeight
+                    - (window.innerHeight * (this.state.height / 100.0))
+                    - 28
                 ,
-                width: window.innerWidth // parent width
-                    - (window.innerWidth * (this.state.width / 100.0)) //this window's width
+                width: window.innerWidth
+                    - (window.innerWidth * (this.state.width / 100.0))
             }
         });
     }
@@ -92,7 +92,7 @@ export class Window extends Component {
     checkOverlap = () => {
         var r = document.querySelector("#" + this.id);
         var rect = r.getBoundingClientRect();
-        if (rect.x.toFixed(1) < 50) { // if this window overlapps with SideBar
+        if (rect.x.toFixed(1) < 50) {
             this.props.hideSideBar(this.id, true);
         }
         else {
@@ -110,12 +110,10 @@ export class Window extends Component {
             posx = -510;
         }
         this.setWinowsPosition();
-        // get corrosponding sidebar app's position
         var r = document.querySelector("#sidebar-" + this.id);
         var sidebBarApp = r.getBoundingClientRect();
 
         r = document.querySelector("#" + this.id);
-        // translate window to that position
         r.style.transform = `translate(${posx}px,${sidebBarApp.y.toFixed(1) - 240}px) scale(0.2)`;
         this.props.hasMinimised(this.id);
     }
@@ -123,7 +121,6 @@ export class Window extends Component {
     restoreWindow = () => {
         var r = document.querySelector("#" + this.id);
         this.setDefaultWindowDimenstion();
-        // get previous position
         let posx = r.style.getPropertyValue("--window-transform-x");
         let posy = r.style.getPropertyValue("--window-transform-y");
 
@@ -142,7 +139,6 @@ export class Window extends Component {
             this.focusWindow();
             var r = document.querySelector("#" + this.id);
             this.setWinowsPosition();
-            // translate window to maximize position
             r.style.transform = `translate(-1pt,-2pt)`;
             this.setState({ maximized: true, height: 96.3, width: 100.2 });
             this.props.hideSideBar(this.id, true);
@@ -155,7 +151,7 @@ export class Window extends Component {
             this.props.hideSideBar(this.id, false);
             setTimeout(() => {
                 this.props.closed(this.id)
-            }, 300) // after 300ms this window will be unmounted from parent (Desktop)
+            }, 300)
         });
     }
 
@@ -194,7 +190,6 @@ export class Window extends Component {
 
 export default Window
 
-// Window's title bar
 export function WindowTopBar(props) {
     return (
         <div className={" relative bg-ub-window-title border-t-2 border-white border-opacity-5 py-1.5 px-3 text-white w-full select-none rounded-b-none"}>
@@ -203,7 +198,6 @@ export function WindowTopBar(props) {
     )
 }
 
-// Window's Borders
 export class WindowYBorder extends Component {
     componentDidMount() {
         this.trpImg = new Image(0, 0);
@@ -232,7 +226,6 @@ export class WindowXBorder extends Component {
     }
 }
 
-// Window's Edit Buttons
 export function WindowEditButtons(props) {
     return (
         <div className="absolute select-none right-0 top-0 mt-1 mr-1 flex justify-center items-center">
@@ -274,7 +267,6 @@ export function WindowEditButtons(props) {
     )
 }
 
-// Window's Main Screen
 export class WindowMainScreen extends Component {
     constructor() {
         super();

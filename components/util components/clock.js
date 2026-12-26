@@ -1,3 +1,4 @@
+/* The page is exported ahead of time, so the first render has no real time to show. */
 import { Component } from 'react'
 
 export default class Clock extends Component {
@@ -12,7 +13,6 @@ export default class Clock extends Component {
     }
 
     componentDidMount() {
-        /* The page is exported ahead of time, so the first render has no real time to show. */
         this.setState({ current_time: new Date() });
         this.update_time = setInterval(() => {
             this.setState({ current_time: new Date() });

@@ -46,7 +46,7 @@ export class Chrome extends Component {
 
             url = encodeURI(url);
             display_url = url;
-            if (url.includes("google.com")) { // 😅
+            if (url.includes("google.com")) {
                 url = 'https://www.google.com/webhp?igu=1';
                 display_url = "https://www.google.com";
             }

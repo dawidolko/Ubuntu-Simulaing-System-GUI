@@ -1,3 +1,5 @@
+/* The status card with the sliders of sound and brightness. The brightness is a CSS filter on the root element,
+   and a linear equation keeps 0.25 of it at the lowest position, so the screen never turns black. */
 import React, { Component } from 'react';
 import SmallArrow from './small_arrow';
 import onClickOutside from 'react-onclickoutside';
@@ -24,8 +26,8 @@ export class StatusCard extends Component {
 		super();
 		this.wrapperRef = React.createRef();
 		this.state = {
-			sound_level: 75, // better of setting default values from localStorage
-			brightness_level: 100 // setting default value to 100 so that by default its always full.
+			sound_level: 75,
+			brightness_level: 100
 		};
 	}
 	handleClickOutside = () => {
@@ -44,8 +46,7 @@ export class StatusCard extends Component {
 	handleBrightness = (e) => {
 		this.setState({ brightness_level: e.target.value });
 		localStorage.setItem('brightness-level', e.target.value);
-		// the function below inside brightness() is derived from a linear equation such that at 0 value of slider brightness still remains 0.25 so that it doesn't turn black.
-		document.getElementById('monitor-screen').style.filter = `brightness(${3 / 400 * e.target.value + 0.25})`; // Using css filter to adjust the brightness in the root div.
+		document.getElementById('monitor-screen').style.filter = `brightness(${3 / 400 * e.target.value + 0.25})`;
 	};
 
 	handleSound = (e) => {
@@ -63,7 +64,6 @@ export class StatusCard extends Component {
 				}
 			>
 				{' '}
-				{/* Status Card */}
 				<div className="absolute w-0 h-0 -top-1 right-6 top-arrow-up" />
 				<div className="w-64 py-1.5 flex items-center justify-center bg-ub-cool-grey hover:bg-ub-warm-grey hover:bg-opacity-20">
 					<div className="w-8">

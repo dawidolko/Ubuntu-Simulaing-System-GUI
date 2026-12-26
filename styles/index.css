@@ -95,7 +95,6 @@ input[type="range"].ubuntu-slider {
   background-position: center;
   background-size: 99% 3px;
   background-repeat: no-repeat;
-  /* width: 65%; */
   height: 6px;
   border-radius: 50%;
 }
@@ -114,7 +113,6 @@ input[type="range"].ubuntu-slider::-webkit-slider-thumb {
   position: relative;
 }
 
-/* Window's styling */
 .arrow-custom-up {
   border-left: 5px solid transparent;
   border-right: 5px solid transparent;
@@ -207,7 +205,6 @@ input[type="range"].ubuntu-slider::-webkit-slider-thumb {
   border-radius: 5px;
 }
 
-/* SideBarApp Scale image onClick */
 .scalable-app-icon {
   visibility: hidden;
 }
@@ -230,7 +227,6 @@ input[type="range"].ubuntu-slider::-webkit-slider-thumb {
   }
 }
 
-/* Context Menu */
 .context-menu-bg {
   background-color: rgb(43, 43, 43);
 }

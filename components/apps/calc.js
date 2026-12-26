@@ -1,10 +1,10 @@
+/* The calculator. Logical and comparison operators are switched off in its parser. */
 import React, { Component } from 'react'
 import $ from 'jquery';
 const Parser = require('expr-eval').Parser;
 
 const parser = new Parser({
     operators: {
-      // These default to true, but are included to be explicit
       add: true,
       concatenate: true,
       conditional: true,
@@ -15,11 +15,9 @@ const parser = new Parser({
       remainder: true,
       subtract: true,
 
-      // Disable and, or, not, <, ==, !=, etc.
       logical: false,
       comparison: false,
 
-      // Disable 'in' and = operators
       'in': false,
       assignment: true
     }
@@ -95,7 +93,6 @@ export class Calc extends Component {
     startCursor = (id) => {
         clearInterval(this.cursor);
         $(`input#calculator-input-${id}`).trigger("focus");
-        // On input change, set current text in span
         $(`input#calculator-input-${id}`).on("input", function () {
             $(`#cmd span#show-calculator-${id}`).text($(this).val());
         });
@@ -131,7 +128,6 @@ export class Calc extends Component {
                 this.handleCommands(command, terminal_row_id);
             }
             else return;
-            // push to history
             this.prev_commands.push(command);
             this.commands_index = this.prev_commands.length - 1;
 
@@ -175,7 +171,6 @@ export class Calc extends Component {
     handleCommands = (command, rowId) => {
         let words = command.split(' ').filter(Boolean);
         let main = words[0];
-        // words.shift()
         let result = "";
         switch (main) {        
             case "clear":

@@ -7,7 +7,7 @@ export class AllApplications extends React.Component {
         this.state = {
             query: "",
             apps: [],
-            category: 0 // 0 for all, 1 for frequent
+            category: 0
         }
     }
 

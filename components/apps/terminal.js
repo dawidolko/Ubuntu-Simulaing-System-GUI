@@ -120,7 +120,6 @@ export class Terminal extends Component {
   startCursor = (id) => {
     clearInterval(this.cursor);
     $(`input#terminal-input-${id}`).trigger("focus");
-    // On input change, set current text in span
     $(`input#terminal-input-${id}`).on("input", function () {
       $(`#cmd span#show-${id}`).text($(this).val());
     });
@@ -155,7 +154,6 @@ export class Terminal extends Component {
         this.removeCursor(terminal_row_id);
         this.handleCommands(command, terminal_row_id);
       } else return;
-      // push to history
       this.prev_commands.push(command);
       this.commands_index = this.prev_commands.length - 1;
 

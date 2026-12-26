@@ -29,7 +29,6 @@ function DesktopMenu(props) {
     }
 
     const goFullScreen = () => {
-        // make website full screen
         try {
             if (document.fullscreenElement) {
                 document.exitFullscreen()

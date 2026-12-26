@@ -1,3 +1,6 @@
+/* The desktop: the open windows, which one has the focus, the sidebar and the context menus. The sidebar stays
+   hidden while a window lies over it, and an app that is not a favourite leaves the sidebar when it is
+   closed. */
 import React, { Component } from 'react';
 import BackgroundImage from '../util components/background-image';
 import SideBar from './side_bar';
@@ -35,7 +38,6 @@ export class Desktop extends Component {
     }
 
     componentDidMount() {
-        // google analytics
         ReactGA.send({ hitType: "pageview", page: "/desktop", title: "Custom Title" });
 
         this.fetchAppsData();
@@ -78,7 +80,6 @@ export class Desktop extends Component {
 
     setContextListeners = () => {
         document.addEventListener('contextmenu', this.checkContextMenu);
-        // on click, anywhere, hide all menus
         document.addEventListener('click', this.hideAllContextMenu);
     }
 
@@ -107,7 +108,7 @@ export class Desktop extends Component {
         }
     }
 
-    showContextMenu = (e, menuName /* context menu name */) => {
+    showContextMenu = (e, menuName ) => {
         let { posx, posy } = this.getMenuPosition(e);
         let contextMenu = document.getElementById(`${menuName}-menu`);
 
@@ -292,7 +293,7 @@ export class Desktop extends Component {
                     if (this.state.overlapped_windows[key]) {
                         this.setState({ hideSideBar: true });
                         return;
-                    }  // if any window is overlapped then hide the SideBar
+                    }
                 }
             }
             return;
@@ -300,7 +301,7 @@ export class Desktop extends Component {
 
         if (hide === false) {
             for (const key in this.state.overlapped_windows) {
-                if (this.state.overlapped_windows[key] && key !== objId) return; // if any window is overlapped then don't show the SideBar
+                if (this.state.overlapped_windows[key] && key !== objId) return;
             }
         }
 
@@ -313,7 +314,6 @@ export class Desktop extends Component {
         let minimized_windows = this.state.minimized_windows;
         var focused_windows = this.state.focused_windows;
 
-        // remove focus and minimise this window
         minimized_windows[objId] = true;
         focused_windows[objId] = false;
         this.setState({ minimized_windows, focused_windows });
@@ -324,7 +324,6 @@ export class Desktop extends Component {
     }
 
     giveFocusToLastApp = () => {
-        // if there is atleast one app opened, give it focus
         if (!this.checkAllMinimised()) {
             for (const index in this.app_stack) {
                 if (!this.state.minimized_windows[this.app_stack[index]]) {
@@ -338,7 +337,7 @@ export class Desktop extends Component {
     checkAllMinimised = () => {
         let result = true;
         for (const key in this.state.minimized_windows) {
-            if (!this.state.closed_windows[key]) { // if app is opened
+            if (!this.state.closed_windows[key]) {
                 result = result & this.state.minimized_windows[key];
             }
         }
@@ -347,31 +346,25 @@ export class Desktop extends Component {
 
     openApp = (objId) => {
 
-        // google analytics
         ReactGA.event({
             category: `Open App`,
             action: `Opened ${objId} window`
         });
 
-        // if the app is disabled
         if (this.state.disabled_apps[objId]) return;
 
         if (this.state.minimized_windows[objId]) {
-            // focus this app's window
             this.focus(objId);
 
-            // set window's last position
             var r = document.querySelector("#" + objId);
             r.style.transform = `translate(${r.style.getPropertyValue("--window-transform-x")},${r.style.getPropertyValue("--window-transform-y")}) scale(1)`;
 
-            // tell childs that his app has been not minimised
             let minimized_windows = this.state.minimized_windows;
             minimized_windows[objId] = false;
             this.setState({ minimized_windows: minimized_windows });
             return;
         }
 
-        //if app is already opened
         if (this.app_stack.includes(objId)) this.focus(objId);
         else {
             let closed_windows = this.state.closed_windows;
@@ -381,11 +374,11 @@ export class Desktop extends Component {
             if (currentApp) {
                 frequentApps.forEach((app) => {
                     if (app.id === currentApp.id) {
-                        app.frequency += 1; // increase the frequency if app is found 
+                        app.frequency += 1;
                     }
                 });
             } else {
-                frequentApps.push({ id: objId, frequency: 1 }); // new app opened
+                frequentApps.push({ id: objId, frequency: 1 });
             }
 
             frequentApps.sort((a, b) => {
@@ -395,14 +388,14 @@ export class Desktop extends Component {
                 if (a.frequency > b.frequency) {
                     return -1;
                 }
-                return 0; // sort according to decreasing frequencies
+                return 0;
             });
 
             localStorage.setItem("frequentApps", JSON.stringify(frequentApps));
 
             setTimeout(() => {
-                favourite_apps[objId] = true; // adds opened app to sideBar
-                closed_windows[objId] = false; // openes app's window
+                favourite_apps[objId] = true;
+                closed_windows[objId] = false;
                 this.setState({ closed_windows, favourite_apps, allAppsView: false }, this.focus(objId));
                 this.app_stack.push(objId);
             }, 200);
@@ -411,26 +404,22 @@ export class Desktop extends Component {
 
     closeApp = (objId) => {
 
-        // remove app from the app stack
         this.app_stack.splice(this.app_stack.indexOf(objId), 1);
 
         this.giveFocusToLastApp();
 
         this.hideSideBar(null, false);
 
-        // close window
         let closed_windows = this.state.closed_windows;
         let favourite_apps = this.state.favourite_apps;
 
-        if (this.initFavourite[objId] === false) favourite_apps[objId] = false; // if user default app is not favourite, remove from sidebar
-        closed_windows[objId] = true; // closes the app's window
+        if (this.initFavourite[objId] === false) favourite_apps[objId] = false;
+        closed_windows[objId] = true;
 
         this.setState({ closed_windows, favourite_apps });
     }
 
     focus = (objId) => {
-        // removes focus from all window and 
-        // gives focus to window with 'id = objId'
         var focused_windows = this.state.focused_windows;
         focused_windows[objId] = true;
         for (let key in focused_windows) {
@@ -459,7 +448,6 @@ export class Desktop extends Component {
             desktop_shortcut: true,
             screen: () => { },
         });
-        // store in local storage
         var new_folders = JSON.parse(localStorage.getItem('new_folders'));
         new_folders.push({ id: `new-folder-${folder_id}`, name: folder_name });
         localStorage.setItem("new_folders", JSON.stringify(new_folders));
@@ -497,15 +485,12 @@ export class Desktop extends Component {
         return (
             <div className={" h-full w-full flex flex-col items-end justify-start content-start flex-wrap-reverse pt-8 bg-transparent relative overflow-hidden overscroll-none window-parent"}>
 
-                {/* Window Area */}
                 <div className="absolute h-full w-full bg-transparent" data-context="desktop-area">
                     {this.renderWindows()}
                 </div>
 
-                {/* Background Image */}
                 <BackgroundImage img={this.props.bg_image_name} />
 
-                {/* Ubuntu Side Menu Bar */}
                 <SideBar apps={apps}
                     hide={this.state.hideSideBar}
                     hideSideBar={this.hideSideBar}
@@ -517,14 +502,11 @@ export class Desktop extends Component {
                     isMinimized={this.state.minimized_windows}
                     openAppByAppId={this.openApp} />
 
-                {/* Desktop Apps */}
                 {this.renderDesktopApps()}
 
-                {/* Context Menus */}
                 <DesktopMenu active={this.state.context_menus.desktop} openApp={this.openApp} addNewFolder={this.addNewFolder} />
                 <DefaultMenu active={this.state.context_menus.default} />
 
-                {/* Folder Input Name Bar */}
                 {
                     (this.state.showNameBar
                         ? this.renderNameBar()

@@ -8,7 +8,7 @@ export class AboutDawidolko extends Component {
     this.screens = {};
     this.state = {
       screen: () => {},
-      active_screen: "about", // by default 'about' screen is active
+      active_screen: "about",
       navbar: false,
     };
   }
@@ -26,17 +26,14 @@ export class AboutDawidolko extends Component {
       lastVisitedScreen = "about";
     }
 
-    // focus last visited screen
     this.changeScreen(document.getElementById(lastVisitedScreen));
   }
 
   changeScreen = (e) => {
     const screen = e.id || e.target.id;
 
-    // store this state
     localStorage.setItem("about-section", screen);
 
-    // google analytics
     ReactGA.send({
       hitType: "pageview",
       page: `/${screen}`,

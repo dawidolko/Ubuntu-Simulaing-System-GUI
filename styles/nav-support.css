@@ -2,6 +2,8 @@
  * Support entry in the top bar: a heart before the status menu that drops
  * the support panel down. The label stays for screen readers only, since
  * the top bar indicators carry no text.
+ * @media (max-width: 600px): On narrow screens the panel spans the width under the top bar instead of leaving
+ * the screen.
  */
 .navbar-support {
   --nsup-fg: #f6f6f5;
@@ -47,7 +49,6 @@
   top: calc(100% + 4px);
 }
 
-/* On narrow screens the panel spans the width under the top bar instead of leaving the screen. */
 @media (max-width: 600px) {
   .navbar-support .nsup .nsup__panel {
     position: fixed;
